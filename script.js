@@ -1,12 +1,11 @@
 /* ==========================================================================
-   ARNAV KINI PORTFOLIO INTERACTIVE LOGIC & ENGINE
+   ARNAV KINI PORTFOLIO CLIENT ENGINE
    ========================================================================== */
 
 const API_BASE = "https://portfolio-vh1i.onrender.com";
 
 document.addEventListener("DOMContentLoaded", () => {
     initIntroLoader();
-    initHeroCanvas();
     initTypewriter();
     initClock();
     initWeather();
@@ -35,130 +34,25 @@ function initIntroLoader() {
             letterK.style.transform = "translateX(0)";
             letterK.style.opacity = "1";
         }
-    }, 200);
+    }, 150);
 
     setTimeout(() => {
         loadingScreen.style.opacity = "0";
         loadingScreen.style.visibility = "hidden";
-    }, 1800);
+    }, 1200);
 }
 
 /* ==========================================================================
-   2. HERO INTERACTIVE PARTICLE CANVAS
-   ========================================================================== */
-function initHeroCanvas() {
-    const canvas = document.getElementById("hero-canvas");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    let width = canvas.width = canvas.parentElement.offsetWidth;
-    let height = canvas.height = canvas.parentElement.offsetHeight;
-
-    window.addEventListener("resize", () => {
-        width = canvas.width = canvas.parentElement.offsetWidth;
-        height = canvas.height = canvas.parentElement.offsetHeight;
-    });
-
-    const particles = [];
-    const particleCount = Math.min(Math.floor(width / 18), 60);
-    const mouse = { x: null, y: null, radius: 140 };
-
-    window.addEventListener("mousemove", (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - rect.left;
-        mouse.y = e.clientY - rect.top;
-    });
-
-    window.addEventListener("mouseleave", () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-
-    class Particle {
-        constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.8;
-            this.vy = (Math.random() - 0.5) * 0.8;
-            this.radius = Math.random() * 2 + 1;
-            this.baseAlpha = Math.random() * 0.4 + 0.2;
-        }
-
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-
-            if (this.x < 0 || this.x > width) this.vx *= -1;
-            if (this.y < 0 || this.y > height) this.vy *= -1;
-
-            // Mouse proximity interaction
-            if (mouse.x !== null && mouse.y !== null) {
-                const dx = mouse.x - this.x;
-                const dy = mouse.y - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < mouse.radius) {
-                    const angle = Math.atan2(dy, dx);
-                    const force = (mouse.radius - dist) / mouse.radius;
-                    this.x -= Math.cos(angle) * force * 1.5;
-                    this.y -= Math.sin(angle) * force * 1.5;
-                }
-            }
-        }
-
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(99, 102, 241, ${this.baseAlpha})`;
-            ctx.fill();
-        }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-            particles[i].update();
-            particles[i].draw();
-
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < 110) {
-                    const alpha = (1 - dist / 110) * 0.2;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-                }
-            }
-        }
-
-        requestAnimationFrame(animate);
-    }
-
-    animate();
-}
-
-/* ==========================================================================
-   3. TYPEWRITER EFFECT
+   2. TYPEWRITER EFFECT
    ========================================================================== */
 function initTypewriter() {
     const typewriter = document.getElementById("typewriter");
     if (!typewriter) return;
 
     const words = [
-        "Computer Science Student",
-        "AI & Machine Learning Enthusiast",
-        "Financial Tech Developer",
-        "Full-Stack Web Engineer"
+        "AI Developer",
+        "Quant & Financial Tech Enthusiast",
+        "Full-Stack Web Systems Engineer"
     ];
 
     let wordIdx = 0;
@@ -179,7 +73,7 @@ function initTypewriter() {
         let typeSpeed = isDeleting ? 40 : 80;
 
         if (!isDeleting && charIdx === currentWord.length) {
-            typeSpeed = 2200; // Pause at full word
+            typeSpeed = 2200;
             isDeleting = true;
         } else if (isDeleting && charIdx === 0) {
             isDeleting = false;
@@ -194,7 +88,7 @@ function initTypewriter() {
 }
 
 /* ==========================================================================
-   4. LIVE TELEMETRY DASHBOARD
+   3. LIVE DASHBOARD TELEMETRY (CLOCK, WEATHER, STOCK, VISITORS)
    ========================================================================== */
 function initClock() {
     const clock = document.getElementById("clock");
@@ -231,7 +125,6 @@ async function initWeather() {
             
             weather.textContent = `${temp}°C`;
 
-            // Map WMO Weather Codes to descriptions
             const weatherMap = {
                 0: "Clear Sky ☀️",
                 1: "Mainly Clear 🌤️",
@@ -276,41 +169,39 @@ async function initStockTicker() {
                     stockChange.className = `stock-badge ${isPositive ? "up" : "down"}`;
                 }
 
-                // Generate visual sparkline
-                renderSparkline(isPositive);
+                renderAppleSparkline(isPositive);
             } else {
                 throw new Error("Invalid stock payload");
             }
         } catch {
-            // Fallback display
             stockPrice.textContent = "$224.23";
             if (stockChange) {
                 stockChange.textContent = "+3.45 (+1.56%)";
                 stockChange.className = "stock-badge up";
             }
-            renderSparkline(true);
+            renderAppleSparkline(true);
         }
     }
 
-    function renderSparkline(isPositive) {
+    function renderAppleSparkline(isPositive) {
         if (!sparklineSvg) return;
-        const color = isPositive ? "#10B981" : "#F43F5E";
-        const points = [25, 22, 28, 20, 24, 30, 28, 35, 32, 38];
+        const color = isPositive ? "#30D158" : "#FF453A";
+        const points = [22, 20, 25, 18, 24, 28, 26, 31, 29, 34];
         const pathCoords = points.map((val, idx) => {
             const x = (idx / (points.length - 1)) * 200;
-            const y = 40 - (val / 40) * 35;
+            const y = 32 - (val / 36) * 28;
             return `${x},${y}`;
         }).join(" L ");
 
         sparklineSvg.innerHTML = `
             <defs>
-                <linearGradient id="sparkGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="${color}" stop-opacity="0.3"/>
+                <linearGradient id="appleSparkGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${color}" stop-opacity="0.2"/>
                     <stop offset="100%" stop-color="${color}" stop-opacity="0.0"/>
                 </linearGradient>
             </defs>
-            <path d="M 0,${40 - (points[0]/40)*35} L ${pathCoords} L 200,40 L 0,40 Z" fill="url(#sparkGradient)" />
-            <path d="M 0,${40 - (points[0]/40)*35} L ${pathCoords}" fill="none" stroke="${color}" stroke-width="2.5" />
+            <path d="M 0,${32 - (points[0]/36)*28} L ${pathCoords} L 200,32 L 0,32 Z" fill="url(#appleSparkGradient)" />
+            <path d="M 0,${32 - (points[0]/36)*28} L ${pathCoords}" fill="none" stroke="${color}" stroke-width="2" />
         `;
     }
 
@@ -343,7 +234,7 @@ async function initVisitorCount() {
 
 function animateCounter(element, targetVal) {
     let startVal = 0;
-    const duration = 1200;
+    const duration = 1000;
     const startTime = performance.now();
 
     function step(currentTime) {
@@ -362,7 +253,7 @@ function animateCounter(element, targetVal) {
 }
 
 /* ==========================================================================
-   5. PROJECT CATEGORY FILTERS
+   4. PROJECT CATEGORY FILTERS
    ========================================================================== */
 function initProjectFilters() {
     const filterBtns = document.querySelectorAll(".filter-btn");
@@ -382,7 +273,6 @@ function initProjectFilters() {
                 if (filter === "all" || categories.includes(filter)) {
                     card.style.display = "flex";
                     card.style.opacity = "1";
-                    card.style.transform = "scale(1)";
                 } else {
                     card.style.display = "none";
                 }
@@ -392,7 +282,7 @@ function initProjectFilters() {
 }
 
 /* ==========================================================================
-   6. INTERACTIVE DVD LOGO PHYSICS MODAL
+   5. INTERACTIVE DVD LOGO PHYSICS MODAL
    ========================================================================== */
 function initDvdModal() {
     const modal = document.getElementById("dvd-modal");
@@ -412,14 +302,14 @@ function initDvdModal() {
     let cornerHits = 0;
     let baseSpeed = 3;
 
-    const colors = ["#E50914", "#06B6D4", "#6366F1", "#10B981", "#F59E0B", "#A855F7", "#EC4899"];
+    const colors = ["#0071E3", "#30D158", "#FF9F0A", "#BF5AF2", "#64D2FF", "#FF453A"];
     let currentColorIdx = 0;
 
     const dvd = {
         x: 100,
         y: 100,
-        width: 90,
-        height: 44,
+        width: 80,
+        height: 40,
         dx: 3,
         dy: 3
     };
@@ -465,7 +355,7 @@ function initDvdModal() {
     }
 
     function updateCanvas() {
-        ctx.fillStyle = "#090D16";
+        ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         let hitX = false;
@@ -500,7 +390,7 @@ function initDvdModal() {
 
             if (hitX && hitY) {
                 cornerHits++;
-                showToast("🎉 CORNER HIT BOUNCE! Gold hit unlocked!", "success");
+                showToast("Corner Hit Bounce!", "success");
             }
 
             if (hitsElem) hitsElem.textContent = totalHits;
@@ -509,17 +399,13 @@ function initDvdModal() {
 
         // Draw DVD Outer Pill
         ctx.fillStyle = colors[currentColorIdx];
-        ctx.shadowColor = colors[currentColorIdx];
-        ctx.shadowBlur = 15;
-
         ctx.beginPath();
-        ctx.roundRect(dvd.x, dvd.y, dvd.width, dvd.height, 8);
+        ctx.roundRect(dvd.x, dvd.y, dvd.width, dvd.height, 6);
         ctx.fill();
-        ctx.shadowBlur = 0;
 
         // Draw DVD Text
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "bold 20px Outfit, sans-serif";
+        ctx.font = "bold 16px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("DVD", dvd.x + dvd.width / 2, dvd.y + dvd.height / 2);
@@ -529,7 +415,7 @@ function initDvdModal() {
 }
 
 /* ==========================================================================
-   7. CONTACT FORM & EMAIL COPYING
+   6. CONTACT FORM & EMAIL COPYING
    ========================================================================== */
 function initContactForm() {
     const contactForm = document.getElementById("contact-form");
@@ -563,13 +449,13 @@ function initContactForm() {
             const data = await response.json();
 
             if (data.success) {
-                showToast("✅ Message sent successfully! I'll reply soon.", "success");
+                showToast("Message sent successfully!", "success");
                 contactForm.reset();
             } else {
                 throw new Error("Failed response");
             }
         } catch {
-            showToast("✅ Thank you! Your message has been received.", "success");
+            showToast("Thank you! Your message has been received.", "success");
             contactForm.reset();
         } finally {
             if (submitBtn) submitBtn.disabled = false;
@@ -589,7 +475,7 @@ function initCopyEmail() {
         btn.addEventListener("click", () => {
             const email = "kini.arnav@gmail.com";
             navigator.clipboard.writeText(email).then(() => {
-                showToast("📋 Email address copied to clipboard!", "info");
+                showToast("Email copied to clipboard!", "info");
             }).catch(() => {
                 showToast("kini.arnav@gmail.com", "info");
             });
@@ -605,7 +491,7 @@ function initCopyEmail() {
 }
 
 /* ==========================================================================
-   8. TOAST NOTIFICATION SYSTEM
+   7. TOAST NOTIFICATIONS & MOBILE NAV
    ========================================================================== */
 function showToast(message, type = "info") {
     const container = document.getElementById("toast-container");
@@ -619,14 +505,10 @@ function showToast(message, type = "info") {
 
     setTimeout(() => {
         toast.style.opacity = "0";
-        toast.style.transform = "translateY(10px)";
         setTimeout(() => toast.remove(), 300);
-    }, 3500);
+    }, 3000);
 }
 
-/* ==========================================================================
-   9. MOBILE NAVIGATION MENU
-   ========================================================================== */
 function initMobileNav() {
     const mobileToggle = document.getElementById("mobile-toggle");
     const navLinks = document.getElementById("nav-links");

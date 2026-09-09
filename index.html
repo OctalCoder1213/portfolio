@@ -21,7 +21,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css">
@@ -44,11 +44,10 @@
     <header>
         <nav class="navbar">
             <a href="#" class="logo">
-                <span class="logo-accent">&lt;</span>AK<span class="logo-accent"> /&gt;</span>
+                <span class="logo-accent">AK</span>
             </a>
 
             <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
-                <span></span>
                 <span></span>
                 <span></span>
             </button>
@@ -60,85 +59,66 @@
                 <li><a href="#dashboard" class="nav-item">Live Stats</a></li>
                 <li><a href="#contact" class="nav-item">Contact</a></li>
                 <li><a href="https://github.com/OctalCoder1213" target="_blank" class="nav-btn-github">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                    GitHub
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    <span>GitHub</span>
                 </a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <!-- Hero Section with Canvas -->
+        <!-- Hero Section -->
         <section class="hero" id="hero">
-            <canvas id="hero-canvas"></canvas>
-            
             <div class="hero-content">
                 <div class="hero-badge">
-                    <span class="pulse-dot"></span> Available for Projects & Engineering Opportunities
+                    <span class="pulse-dot"></span> Available for Software & AI Engineering
                 </div>
                 
                 <h1 class="hero-title">
-                    Hi, I'm <span class="gradient-text">Arnav Kini</span>
+                    Arnav Kini.
                 </h1>
 
                 <div class="typewriter-container">
-                    <span class="typewriter-prefix">I am a </span>
+                    <span class="typewriter-prefix">Software Engineer & </span>
                     <span class="typewriter-text" id="typewriter"></span>
                     <span class="typewriter-cursor">|</span>
                 </div>
 
                 <p class="hero-description">
-                    Computer Science student at MIT Bangalore building intelligent AI applications, robust financial tech software, and high-performance web systems.
+                    Computer Science student at MIT Bangalore engineering intelligent AI systems, financial tech applications, and high-performance web software.
                 </p>
 
                 <div class="hero-buttons">
                     <a href="#projects" class="btn btn-primary">
                         <span>Explore Projects</span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
                     <button class="btn btn-secondary" id="copy-email-btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                         <span>kini.arnav@gmail.com</span>
                     </button>
-                    <button class="btn btn-outline" id="github-btn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <button class="btn btn-secondary" id="github-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                         <span>GitHub Profile</span>
                     </button>
-                </div>
-
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">MIT</span>
-                        <span class="stat-label">Bangalore CS</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">3+</span>
-                        <span class="stat-label">Tech Focus Areas</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Code Driven</span>
-                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Live Dashboard Section -->
+        <!-- Live Telemetry Dashboard Section -->
         <section class="dashboard" id="dashboard">
-            <div class="section-header">
-                <span class="section-subtitle">REAL-TIME MONITORING</span>
-                <h2>Live Telemetry Dashboard</h2>
-                <p>Real-time metrics connected via live API feeds and browser telemetry.</p>
+            <div class="section-header text-center">
+                <span class="section-subtitle">LIVE TELEMETRY</span>
+                <h2>Real-Time Metrics.</h2>
+                <p>Telemetry feeds streaming live data directly to the browser.</p>
             </div>
 
             <div class="dashboard-grid">
                 <!-- Clock Card -->
                 <div class="dashboard-card">
                     <div class="card-header">
-                        <div class="card-icon blue">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <div class="card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                         </div>
                         <span class="card-tag">LOCAL TIME</span>
                     </div>
@@ -155,10 +135,10 @@
                 <!-- Weather Card -->
                 <div class="dashboard-card">
                     <div class="card-header">
-                        <div class="card-icon amber" id="weather-icon-container">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <div class="card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                         </div>
-                        <span class="card-tag">BENGALURU WEATHER</span>
+                        <span class="card-tag">WEATHER</span>
                     </div>
                     <div class="card-body">
                         <p id="weather" class="metric-value">Loading...</p>
@@ -166,15 +146,15 @@
                     </div>
                     <div class="card-footer">
                         <span class="status-indicator active"></span>
-                        <span class="status-text">Open-Meteo API</span>
+                        <span class="status-text">Open-Meteo Feed</span>
                     </div>
                 </div>
 
                 <!-- Stock Ticker Card -->
                 <div class="dashboard-card stock-card">
                     <div class="card-header">
-                        <div class="card-icon emerald">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        <div class="card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                         </div>
                         <span class="card-tag">MARKET TICKER (AAPL)</span>
                     </div>
@@ -184,7 +164,7 @@
                             <span id="stock-change" class="stock-badge"></span>
                         </div>
                         <div class="sparkline-container">
-                            <svg id="sparkline-svg" width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+                            <svg id="sparkline-svg" width="100%" height="32" viewBox="0 0 200 32" preserveAspectRatio="none"></svg>
                         </div>
                     </div>
                     <div class="card-footer">
@@ -196,40 +176,37 @@
                 <!-- Visitors Card -->
                 <div class="dashboard-card">
                     <div class="card-header">
-                        <div class="card-icon purple">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <div class="card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         </div>
                         <span class="card-tag">PORTFOLIO VISITS</span>
                     </div>
                     <div class="card-body">
                         <p id="visitor-count" class="metric-value">Loading...</p>
-                        <p class="metric-subtext">Unique global sessions</p>
+                        <p class="metric-subtext">Unique sessions tracked</p>
                     </div>
                     <div class="card-footer">
                         <span class="status-indicator active"></span>
-                        <span class="status-text">Live Counter API</span>
+                        <span class="status-text">Live Visitors API</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About & Education Section -->
+        <!-- About Section -->
         <section class="about" id="about">
-            <div class="about-grid">
+            <div class="about-container">
                 <div class="about-content">
-                    <span class="section-subtitle">BIOGRAPHY & BACKGROUND</span>
-                    <h2>Engineering software with intelligence & precision.</h2>
+                    <span class="section-subtitle">ABOUT ME</span>
+                    <h2>Engineering with focus & clarity.</h2>
                     <p>
-                        I'm a Computer Science student at <strong>Manipal Institute of Technology (MIT), Bangalore</strong>. My passion lies at the intersection of high-performance software engineering, artificial intelligence, and financial technology.
+                        I'm a Computer Science student at <strong>Manipal Institute of Technology (MIT), Bangalore</strong>. I specialize in building intelligent software applications, financial tech systems, and modern web applications.
                     </p>
                     <p>
-                        Whether I'm training machine learning models, engineering low-latency backend pipelines, or crafting responsive web user interfaces, I believe in building software that is fast, resilient, and elegant.
+                        I focus on building software that is clean, fast, reliable, and well-architected from the ground up.
                     </p>
 
                     <div class="education-card">
-                        <div class="edu-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                        </div>
                         <div class="edu-details">
                             <h4>B.Tech in Computer Science & Engineering</h4>
                             <p class="edu-school">Manipal Institute of Technology, Bangalore</p>
@@ -237,65 +214,27 @@
                                 <span>Data Structures & Algorithms</span>
                                 <span>Machine Learning</span>
                                 <span>Database Systems</span>
-                                <span>Web Engineering</span>
+                                <span>Software Engineering</span>
                                 <span>Finance Tech</span>
                             </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="about-visual">
-                    <div class="code-terminal">
-                        <div class="terminal-header">
-                            <div class="terminal-dots">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <span class="terminal-title">arnavkini.py</span>
-                        </div>
-                        <div class="terminal-body">
-                            <pre><code><span class="code-keyword">class</span> <span class="code-class">SoftwareEngineer</span>:
-    <span class="code-keyword">def</span> <span class="code-func">__init__</span>(self):
-        self.name = <span class="code-string">"Arnav Kini"</span>
-        self.location = <span class="code-string">"Bengaluru, India"</span>
-        self.institution = <span class="code-string">"MIT Bangalore"</span>
-        self.focus_areas = [
-            <span class="code-string">"Artificial Intelligence"</span>,
-            <span class="code-string">"Financial Engineering"</span>,
-            <span class="code-string">"Full Stack Web Systems"</span>
-        ]
-
-    <span class="code-keyword">def</span> <span class="code-func">get_status</span>(self):
-        <span class="code-keyword">return</span> {
-            <span class="code-string">"building"</span>: <span class="code-string">"Cutting-edge projects"</span>,
-            <span class="code-string">"learning"</span>: <span class="code-string">"Algorithms & AI Architectures"</span>,
-            <span class="code-string">"status"</span>: <span class="code-string">"Open to collaboration"</span>
-        }
-
-engineer = SoftwareEngineer()
-<span class="code-keyword">print</span>(engineer.get_status())</code></pre>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Matrix Section -->
+        <!-- Skills Section -->
         <section class="skills" id="skills">
             <div class="section-header text-center">
-                <span class="section-subtitle">TECHNICAL EXPERTISE</span>
-                <h2>Skills & Capabilities</h2>
-                <p>Technologies, languages, and frameworks I work with daily.</p>
+                <span class="section-subtitle">CAPABILITIES</span>
+                <h2>Skills & Technologies.</h2>
+                <p>Tools and technologies I use to design and build software.</p>
             </div>
 
             <div class="skills-grid">
-                <!-- Skill Category 1 -->
+                <!-- Category 1 -->
                 <div class="skill-card">
-                    <div class="skill-header">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        <h3>Languages & Core CS</h3>
-                    </div>
+                    <h3>Languages & Core CS</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">C / C++</span>
@@ -303,53 +242,40 @@ engineer = SoftwareEngineer()
                         <span class="skill-tag">HTML5 & CSS3</span>
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">Data Structures</span>
-                        <span class="skill-tag">Algorithms</span>
                     </div>
                 </div>
 
-                <!-- Skill Category 2 -->
+                <!-- Category 2 -->
                 <div class="skill-card">
-                    <div class="skill-header">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-                        <h3>AI & Machine Learning</h3>
-                    </div>
+                    <h3>AI & Machine Learning</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">PyTorch</span>
                         <span class="skill-tag">TensorFlow</span>
                         <span class="skill-tag">NumPy & Pandas</span>
                         <span class="skill-tag">Scikit-Learn</span>
                         <span class="skill-tag">Computer Vision</span>
-                        <span class="skill-tag">NLP Fundamentals</span>
                     </div>
                 </div>
 
-                <!-- Skill Category 3 -->
+                <!-- Category 3 -->
                 <div class="skill-card">
-                    <div class="skill-header">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                        <h3>Finance & Quant Tech</h3>
-                    </div>
+                    <h3>Finance & Quant Tech</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Financial Data APIs</span>
-                        <span class="skill-tag">Algorithmic Trading Logic</span>
+                        <span class="skill-tag">Algorithmic Trading</span>
                         <span class="skill-tag">Quantitative Modeling</span>
                         <span class="skill-tag">Market Data Streaming</span>
-                        <span class="skill-tag">Stock Price Forecasting</span>
                     </div>
                 </div>
 
-                <!-- Skill Category 4 -->
+                <!-- Category 4 -->
                 <div class="skill-card">
-                    <div class="skill-header">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                        <h3>Web Systems & Tools</h3>
-                    </div>
+                    <h3>Web Systems & Tools</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Node.js</span>
                         <span class="skill-tag">Express.js</span>
                         <span class="skill-tag">RESTful APIs</span>
                         <span class="skill-tag">Git & GitHub</span>
-                        <span class="skill-tag">Render / Vercel</span>
                         <span class="skill-tag">Linux / Bash</span>
                     </div>
                 </div>
@@ -359,103 +285,77 @@ engineer = SoftwareEngineer()
         <!-- Projects Section -->
         <section class="projects" id="projects">
             <div class="section-header">
-                <span class="section-subtitle">PORTFOLIO SHOWCASE</span>
-                <h2>Featured Projects</h2>
-                <p>Explore software, interactive applications, and engineering experiments.</p>
+                <span class="section-subtitle">PROJECTS</span>
+                <h2>Selected Work.</h2>
+                <p>Software applications, interactive experiments, and open-source code.</p>
             </div>
 
-            <!-- Category Filter Tabs -->
+            <!-- Segmented Control Filters -->
             <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
                 <button class="filter-btn" data-filter="ai">AI & ML</button>
-                <button class="filter-btn" data-filter="finance">Finance & Tools</button>
+                <button class="filter-btn" data-filter="finance">Finance</button>
             </div>
 
             <div class="project-grid">
-                <!-- Project 1: DVD Logo Bouncer (Interactive!) -->
+                <!-- Project 1: DVD Logo Bounce -->
                 <div class="project-card" data-category="web">
-                    <div class="project-banner dvd-banner">
-                        <div class="dvd-banner-content">
-                            <span class="dvd-badge">INTERACTIVE DEMO</span>
-                            <div class="dvd-preview-logo">DVD</div>
-                        </div>
-                    </div>
                     <div class="project-content">
                         <div class="project-header">
-                            <h3>DVD Bounce Physics Engine</h3>
-                            <div class="project-links">
-                                <button class="icon-link-btn launch-dvd-btn" title="Launch Interactive DVD Canvas">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    Live Demo
-                                </button>
-                            </div>
+                            <h3>DVD Logo Physics Sandbox</h3>
+                            <button class="icon-link-btn launch-dvd-btn">
+                                <span>Live Demo</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            </button>
                         </div>
                         <p>
-                            An interactive HTML5 Canvas & JavaScript physics animation recreating the classic nostalgia DVD logo bouncer with collision detection, dynamic RGB color cycling on wall impacts, and corner hit counter tracking.
+                            An interactive HTML5 Canvas physics engine recreating the bouncing DVD logo with collision detection, dynamic RGB color shifts on impact, and corner-hit tracking.
                         </p>
                         <div class="project-tags">
                             <span>HTML5 Canvas</span>
                             <span>JavaScript</span>
                             <span>Physics Engine</span>
-                            <span>Interactive</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2: High-Performance Portfolio -->
+                <!-- Project 2: Personal Portfolio -->
                 <div class="project-card" data-category="web finance">
-                    <div class="project-banner portfolio-banner">
-                        <div class="project-code-snippet">
-                            <code>fetch(`${API}/stock`) // Live telemetry</code>
-                        </div>
-                    </div>
                     <div class="project-content">
                         <div class="project-header">
-                            <h3>Full-Stack Personal Portfolio</h3>
-                            <div class="project-links">
-                                <a href="https://github.com/OctalCoder1213/portfolio" target="_blank" class="icon-link" title="GitHub Repository">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                                </a>
-                            </div>
+                            <h3>Personal Portfolio Website</h3>
+                            <a href="https://github.com/OctalCoder1213/portfolio" target="_blank" class="icon-link" aria-label="GitHub Repository">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
                         </div>
                         <p>
-                            Modern responsive web application featuring custom Node.js Express backend integration, real-time weather & stock telemetry streams, automated contact notification via Resend, and live visitor counter tracking.
+                            Sleek personal website built with clean HTML, CSS, JavaScript, and Node.js Express backend streaming live telemetry for weather, stock market quotes, and visitor counts.
                         </p>
                         <div class="project-tags">
-                            <span>HTML/CSS/JS</span>
                             <span>Node.js</span>
                             <span>Express</span>
-                            <span>Resend API</span>
                             <span>Finnhub</span>
+                            <span>Resend</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 3: Stock Market Analytics & Quant Lab -->
+                <!-- Project 3: Quant Screener -->
                 <div class="project-card" data-category="finance ai">
-                    <div class="project-banner stock-project-banner">
-                        <div class="project-chart-graphic">
-                            <svg width="100%" height="80" viewBox="0 0 300 80">
-                                <path d="M0,60 Q40,50 80,65 T160,30 T240,45 T300,10" fill="none" stroke="#10B981" stroke-width="3"/>
-                                <circle cx="300" cy="10" r="5" fill="#10B981"/>
-                            </svg>
-                        </div>
-                    </div>
                     <div class="project-content">
                         <div class="project-header">
-                            <h3>Quantitative Finance & Market Screener</h3>
-                            <span class="status-badge amber">In Active Development</span>
+                            <h3>Quantitative Market Analytics</h3>
+                            <span class="status-badge">In Development</span>
                         </div>
                         <p>
-                            Financial data analysis and algorithmic trading framework exploring stock trend forecasting, volatility modeling, and real-time market order book signals.
+                            Financial data analysis framework exploring algorithmic stock trend forecasting, volatility calculations, and market order book signals.
                         </p>
                         <div class="project-tags">
                             <span>Python</span>
-                            <span>Financial Data</span>
                             <span>Pandas</span>
+                            <span>Financial Data</span>
                             <span>NumPy</span>
-                            <span>Algorithmic Trading</span>
                         </div>
                     </div>
                 </div>
@@ -467,25 +367,25 @@ engineer = SoftwareEngineer()
             <div class="contact-container">
                 <div class="contact-info">
                     <span class="section-subtitle">GET IN TOUCH</span>
-                    <h2>Let's build something remarkable together.</h2>
+                    <h2>Let's build something remarkable.</h2>
                     <p>
-                        Whether you have a software project, an engineering inquiry, research ideas in AI/Finance, or just want to connect — feel free to drop me a message!
+                        Feel free to drop a message regarding software engineering opportunities, AI projects, or technical inquiries.
                     </p>
 
                     <div class="contact-details">
                         <div class="contact-item" id="copy-email-item">
                             <div class="contact-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                             </div>
                             <div>
-                                <span class="contact-label">Direct Email</span>
+                                <span class="contact-label">Email</span>
                                 <p class="contact-value">kini.arnav@gmail.com</p>
                             </div>
                         </div>
 
                         <div class="contact-item">
                             <div class="contact-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 9 0 0 1 18 0z"></circle><circle cx="12" cy="10" r="3"></circle></svg>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 9 0 0 1 18 0z"></circle><circle cx="12" cy="10" r="3"></circle></svg>
                             </div>
                             <div>
                                 <span class="contact-label">Location</span>
@@ -498,23 +398,23 @@ engineer = SoftwareEngineer()
                 <div class="contact-form-wrapper">
                     <form id="contact-form">
                         <div class="form-group">
-                            <label for="name">Your Name</label>
+                            <label for="name">Name</label>
                             <input type="text" id="name" placeholder="John Doe" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="email">Your Email</label>
+                            <label for="email">Email</label>
                             <input type="email" id="email" placeholder="john@example.com" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" placeholder="Hi Arnav, I'd like to discuss a project..." rows="5" required></textarea>
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Your message here..." rows="4" required></textarea>
                         </div>
 
                         <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
                             <span id="btn-text">Send Message</span>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
                         </button>
                     </form>
                 </div>
@@ -526,54 +426,49 @@ engineer = SoftwareEngineer()
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <a href="#" class="logo">
-                    <span class="logo-accent">&lt;</span>AK<span class="logo-accent"> /&gt;</span>
-                </a>
-                <p>Engineering software, AI models & finance technology.</p>
+                <a href="#" class="logo">AK</a>
+                <p>© 2026 Arnav Kini. All Rights Reserved.</p>
             </div>
 
-            <div class="footer-links">
-                <div class="footer-socials">
-                    <a href="https://github.com/OctalCoder1213" target="_blank" aria-label="GitHub">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    </a>
-                    <a href="https://instagram.com/arnavkini" target="_blank" aria-label="Instagram">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                    </a>
-                    <a href="mailto:kini.arnav@gmail.com" aria-label="Email">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                </div>
-                <p class="copyright">© 2026 Arnav Kini. All Rights Reserved.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/OctalCoder1213" target="_blank" aria-label="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="https://instagram.com/arnavkini" target="_blank" aria-label="Instagram">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="mailto:kini.arnav@gmail.com" aria-label="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive DVD Logo Physics Engine Modal -->
+    <!-- DVD Physics Modal Sandbox -->
     <div class="modal-overlay" id="dvd-modal">
         <div class="modal-container">
             <div class="modal-header">
-                <h3>DVD Logo Physics Sandbox</h3>
+                <h3>DVD Physics Sandbox</h3>
                 <button class="modal-close" id="dvd-modal-close">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="dvd-canvas-wrapper">
-                    <canvas id="dvd-canvas" width="640" height="380"></canvas>
+                    <canvas id="dvd-canvas" width="600" height="340"></canvas>
                 </div>
                 <div class="dvd-controls">
                     <div class="dvd-stat">
-                        <span>Total Wall Hits:</span>
+                        <span>Hits:</span>
                         <strong id="dvd-hits">0</strong>
                     </div>
                     <div class="dvd-stat">
                         <span>Corner Hits:</span>
-                        <strong id="dvd-corner-hits" class="gold-text">0</strong>
+                        <strong id="dvd-corner-hits" class="apple-accent-text">0</strong>
                     </div>
                     <div class="dvd-control-item">
                         <label for="dvd-speed-range">Speed:</label>
                         <input type="range" id="dvd-speed-range" min="1" max="10" value="3">
                     </div>
-                    <button class="btn btn-secondary btn-sm" id="dvd-reset-btn">Reset Canvas</button>
+                    <button class="btn btn-secondary btn-sm" id="dvd-reset-btn">Reset</button>
                 </div>
             </div>
         </div>
