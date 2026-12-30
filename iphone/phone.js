@@ -18,11 +18,14 @@ function save(key, value) {
     catch { notify('Settings','Storage full. Changes are temporary.'); }
 }
 const wallpapers = {100:'Blue Ripples',101:'Shoreline',102:'Grass',116:'Slate',1231:'Sand',1232:'Rose',1233:'Citrus',1234:'Leaves',1235:'Crimson'};
-const preferences = read('prefs',{wall:100,sounds:true,motion:true});
+const defaults = {wall:100, sounds:true, motion:true, brightness:100, showBattery:true, clock24:false};
+const preferences = {...defaults, ...read('prefs', {})};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => preferences.motion && !reduced.matches;
 function applyLook() {
     $('.wall').style.backgroundImage = 'url("'+asset('art/bg'+preferences.wall+'.webp')+'")';
+    screenEl.style.setProperty('--dimming', 1 - preferences.brightness / 100);
+    $('.charge').hidden = !preferences.showBattery;
     document.body.classList.toggle('still',!motion());
 }
 applyLook();
@@ -42,11 +45,15 @@ function clickTone(hz=780) {
     osc.start(); osc.stop(start+.065);
 }
 function fit() {
-    const scale=Math.min((innerWidth-20)/382,(innerHeight-35)/746,1.45);
-    $('.phone').style.transform='scale('+scale+')';
+    const phone = $('.phone');
+    const width = document.body.clientWidth - 24;
+    const height = document.body.clientHeight - 36;
+    const scale = Math.min(width / phone.offsetWidth, height / phone.offsetHeight, 1.45);
+    phone.style.setProperty('--phone-scale', Math.max(0.1, scale));
 }
 fit();
-addEventListener('resize',fit);
+addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
 const icons = {'Game Center':'GameCenter',About:'Contacts'};
 function icon(name) {
     if(name==='Calendar') return '<span class="face calendar"><span id="day"></span><span id="num"></span></span>';
@@ -59,7 +66,12 @@ function grid(names) {
 $('.pages').innerHTML = [['Calendar','Photos','Notes','Game Center','About','Settings'],['Calculator','Clock']].map(names=>'<div class="apps">'+grid(names)+'</div>').join('');
 $('.dock').innerHTML=grid(['Messages','Safari','Fireside','Music']);
 function tick() {
-    const now=today(), time=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    const now = today();
+    const time = now.toLocaleTimeString('en-US', {
+        hour: preferences.clock24 ? '2-digit' : 'numeric',
+        minute: '2-digit',
+        hourCycle: preferences.clock24 ? 'h23' : 'h12'
+    });
     $('#clock').textContent=time.split(/\s/)[0];
     $('#mini').textContent=time;
     $('#date').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});

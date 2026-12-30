@@ -38,23 +38,56 @@ apps.About=()=>view('About Me','<div class="profile">'+icon('About')+'<div><b>Ar
     external('Portfolio',baseURL)+external('Résumé',baseURL+'Arnav_Kini_CV.pdf')+external('GitHub','https://github.com/OctalCoder1213')+external('LinkedIn','https://www.linkedin.com/in/arnav-kini-5b094b239/')+external('Instagram','https://instagram.com/arnavkini')+external('Email','mailto:kini.arnav@gmail.com')));
 apps.Safari=()=>view('Safari','<div class="address">arnavkini.com</div><div class="web"><div class="ak">AK</div><h1>Arnav Kini<span>.</span></h1><p>Computer Science at MIT Bengaluru</p>'+external('Open Portfolio',baseURL)+external('Projects',baseURL+'#projects')+external('Contact',baseURL+'#contact')+'</div>','',action('Go',()=>location.assign(baseURL)),'safari');
 apps.Fireside=()=>view('Christmas Eve','<div class="firecard">'+icon('Fireside')+'<h2>Christmas Eve</h2><p>Firelight, snowfall and piano jazz.</p>'+external('Enter the cabin',baseURL+'fireplace/')+'</div>','','','dark');
-apps.Settings=()=>{
-    function toggle(label,key) {
-        return action('<span>'+label+'</span><b class="switch '+(preferences[key]?'on':'')+'">'+(preferences[key]?'ON':'OFF')+'</b>',()=>{
-            preferences[key]=!preferences[key];
-            save('prefs',preferences);
-            applyLook();clickTone();apps.Settings();
-        },'row');
+function saveSettings() {
+    save('prefs', preferences);
+    applyLook();
+    tick();
+}
+apps.Settings = () => {
+    function toggle(label, key) {
+        const enabled = preferences[key];
+        const content = '<span>' + label + '</span><b class="switch ' +
+            (enabled ? 'on' : '') + '">' + (enabled ? 'ON' : 'OFF') + '</b>';
+        return action(content, () => {
+            const scroll = pane.querySelector('article').scrollTop;
+            preferences[key] = !preferences[key];
+            saveSettings();
+            clickTone();
+            apps.Settings();
+            pane.querySelector('article').scrollTop = scroll;
+        }, 'row');
     }
-    view('Settings',list(row('Wallpaper',chooseWall,wallpapers[preferences.wall]))+
-        list(toggle('Sound Effects','sounds')+toggle('Animations','motion'))+
-        list(row('About',apps.About)+row('Artwork Sources',credits))+
-        '<p>Notes, events and imported files stay in this browser. Clearing site data removes them.</p>');
+    const brightness = '<label class="row brightness">Brightness' +
+        '<input type="range" min="35" max="100" aria-label="Brightness" value="' +
+        preferences.brightness + '"></label>';
+    const wallpaper = action('<img alt="" src="' + asset('art/bg' + preferences.wall +
+        '.webp') + '"><span>Wallpaper</span><small>' + wallpapers[preferences.wall] +
+        '</small><i></i>', chooseWall, 'row wallpaper-setting');
+    const reset = action('Reset Settings', () => {
+        if (!confirm('Restore the original display, sound and wallpaper settings?')) return;
+        Object.assign(preferences, defaults);
+        saveSettings();
+        apps.Settings();
+    }, 'row reset');
+    view('Settings',
+        '<h3>Display</h3>' + list(wallpaper + brightness +
+            toggle('24-Hour Time', 'clock24') + toggle('Battery Percentage', 'showBattery')) +
+        '<h3>Sound & Motion</h3>' + list(toggle('Sound Effects', 'sounds') +
+            toggle('Animations', 'motion')) +
+        list(row('About', apps.About) + row('Artwork Sources', credits)) + list(reset) +
+        '<p>Settings, notes and imports are saved in this browser. Reset only restores phone preferences.</p>',
+        '', action('Done', closeApp, 'blue'), 'preferences');
+    const control = $('.brightness input');
+    control.oninput = () => {
+        preferences.brightness = Number(control.value);
+        screenEl.style.setProperty('--dimming', 1 - preferences.brightness / 100);
+    };
+    control.onchange = saveSettings;
 };
 function chooseWall(){
     view('Wallpaper','<div class="walls">'+Object.entries(wallpapers).map(([id,name])=>action('<img src="'+asset('art/bg'+id+'.webp')+'" alt="">'+name,()=>{
         preferences.wall=id;
-        save('prefs',preferences);applyLook();closeApp();
+        saveSettings();apps.Settings();
     },preferences.wall==id?'chosen':'')).join('')+'</div>',back(apps.Settings,'Settings'));
 }
 function credits(){
@@ -153,7 +186,7 @@ function playBounce(){
     requestAnimationFrame(frame);
 }
 function updateWorld(){
-    $('#world').innerHTML=[['Bengaluru','Asia/Kolkata'],['New York','America/New_York'],['Los Angeles','America/Los_Angeles']].map(([city,zone])=>'<div class="row"><span>'+city+'</span>'+today().toLocaleTimeString('en-US',{timeZone:zone})+'</div>').join('');
+    $('#world').innerHTML=[['Bengaluru','Asia/Kolkata'],['New York','America/New_York'],['Los Angeles','America/Los_Angeles']].map(([city,zone])=>'<div class="row"><span>'+city+'</span>'+today().toLocaleTimeString('en-US',{timeZone:zone,hourCycle:preferences.clock24?'h23':'h12'})+'</div>').join('');
 }
 apps.Clock=()=>{view('World Clock','<div class="list" id="world"></div>');updateWorld()};
 apps.Calculator=()=>{

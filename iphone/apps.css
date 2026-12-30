@@ -146,3 +146,11 @@ a.row i:before {transform:none}
 @keyframes push-view {from {transform:translateX(80%);opacity:.55} to {transform:none;opacity:1}}
 @keyframes pop-view {from {transform:translateX(-40%);opacity:.5} to {transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.preferences h3 {margin:13px 20px 6px;color:#46576d;text-shadow:0 1px white;font-size:15px}
+.preferences .list {margin:6px 10px 14px}
+.preferences .row {min-height:45px;padding:7px 10px;font-size:15px}
+.preferences .wallpaper-setting img {width:30px;height:43px;border-radius:4px}
+.preferences .brightness input {width:155px;accent-color:#216bc7;margin-left:auto}
+.preferences .reset {justify-content:center;color:#ae2725}
+.preferences p {font-size:12px;color:#425065;text-align:center}
