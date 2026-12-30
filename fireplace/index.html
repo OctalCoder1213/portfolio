@@ -38,7 +38,30 @@ let u=Math.min(1,x/65,(429-x)/65,y/17,(375-y)/37)
 pix.data[(430*y+x)*4+3]=255*u*u*(3-2*u)
 }
 m.putImageData(pix,0,0)
-document.addEventListener('pointerdown',()=>{if(hearth.paused)hearth.play().catch(()=>{})})
+let previousFireTime=-1, stuckChecks=0
+function resumeFire(){
+    if(document.hidden)return
+    if(hearth.ended)hearth.currentTime=0
+    if(hearth.paused)hearth.play().catch(()=>{})
+}
+hearth.addEventListener('ended',resumeFire)
+hearth.addEventListener('pause',()=>setTimeout(resumeFire,100))
+document.addEventListener('pointerdown',resumeFire)
+document.addEventListener('visibilitychange',resumeFire)
+window.addEventListener('pageshow',resumeFire)
+// If the decoder stalls, seek one frame forward without restarting the audio.
+setInterval(()=>{
+    if(document.hidden)return
+    resumeFire()
+    if(hearth.readyState<1 || !Number.isFinite(hearth.duration) || hearth.duration<=0)return
+    const now=hearth.currentTime
+    stuckChecks=now===previousFireTime ? stuckChecks+1 : 0
+    previousFireTime=now
+    if(stuckChecks>=2 && !hearth.seeking){
+        hearth.currentTime=(now+1/30)%hearth.duration
+        stuckChecks=0
+    }
+},600)
 let last=-100
 function draw(ms){
 requestAnimationFrame(draw);if(ms-last<23)return;last=ms

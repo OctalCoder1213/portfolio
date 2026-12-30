@@ -655,3 +655,10 @@ section.split p {color:#bbb;font-size:clamp(16px,1.3vw,19px);line-height:1.65;ma
   .split #contact-form {grid-template-columns:100%;gap:18px}
   .split #contact-form button {width:100%}
 }
+
+.nav-links .phone-shortcut { display: flex; align-items: center; }
+@media (max-width: 370px) {
+    .navbar { padding-inline: 8px; }
+    .nav-links { gap: 6px; }
+    .nav-links a { font-size: 10px; }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AK’s iPhone · 2012</title>
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="apps.css">
+</head>
+<body>
+<main class="phone" aria-label="AK’s iPhone">
+  <div class="glass"></div>
+  <div class="key mute"></div><div class="key up"></div><div class="key down"></div>
+  <button id="power" aria-label="Sleep or wake" title="Sleep or wake"></button>
+  <div class="sensor"></div><div class="camera"></div><div class="speaker"></div>
+  <div id="screen">
+    <div class="wall"></div>
+    <div class="bar" title="Notification Center" role="button" tabindex="0" aria-label="Notifications">
+      <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>AK
+      <svg width="15" height="12" viewBox="0 0 16 12" fill="none" stroke="white" stroke-width="2"><path d="M1 4Q8 -2 15 4M3.5 6.7Q8 3 12.5 6.7M6 9.5Q8 8 10 9.5"/></svg>
+      <span class="padlock"></span><span id="mini"></span><span class="charge">87%</span><span class="battery"></span>
+    </div>
+    <section id="spring" aria-label="Home screen">
+  <div class="pages"></div>
+  <div class="dots"><button aria-label="Page 1"></button><button aria-label="Page 2"></button></div>
+  <div class="dock"></div>
+</section>
+<div id="window" hidden></div>
+<section id="shade" inert>
+  <header>Notifications <button id="clear">Clear</button></header>
+  <div id="alerts"></div>
+  <button id="handle" aria-label="Close notifications"></button>
+</section>
+<section id="lock" aria-label="Lock screen">
+      <div class="clockbox"><div id="clock"></div><div id="date"></div></div>
+      <div class="sliderbox"><div class="track">
+        <span class="prompt">slide to unlock</span><div class="thumb"></div>
+        <input id="slider" type="range" min="0" max="100" value="0" aria-label="Slide to unlock">
+      </div></div>
+    </section>
+  </div>
+  <button id="home" aria-label="Home" title="Home"></button>
+</main>
+<input hidden id="pictures" type="file" accept="image/*" multiple>
+<input hidden id="tracks" type="file" accept="audio/*" multiple>
+<audio id="player" preload="metadata"></audio>
+<script src="phone.js"></script>
+<script src="apps.js"></script>
+</body>
+</html>
